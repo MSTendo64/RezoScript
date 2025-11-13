@@ -199,18 +199,6 @@ raylib.InitWindow(800, 600, "Window");
 - pthread library (for multithreading)
 - dl library (for external library loading)
 
-## License
-
-[Add your license here]
-
-## Contributing
-
-[Add contribution guidelines here]
-
-## Author
-
-[Add author information here]
-
 ## Known Issues
 
 This section documents known issues and limitations in the current version of RezoScript.
