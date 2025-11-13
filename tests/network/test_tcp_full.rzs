@@ -1,0 +1,37 @@
+use std;
+
+// Full TCP test: server and client with data exchange
+
+std.println("=== Full TCP Test ===");
+
+// This test demonstrates basic TCP socket operation
+// For full client-server test need asynchrony or multithreading
+
+std.println("\n1. Creating TCP server...");
+var server = net.createServer("127.0.0.1", 9000);
+if (server) {
+    std.println("   [SUCCESS] Server created on port 9000");
+    std.println("   Server socket FD:", server);
+    
+    // Close server
+    net.close(server);
+    std.println("   [SUCCESS] Server closed");
+} else {
+    std.println("   [ERROR] Failed to create server");
+}
+
+std.println("\n2. Connecting to external server (Google DNS)...");
+var client = net.connect("8.8.8.8", 53);
+if (client) {
+    std.println("   [SUCCESS] Connection established");
+    std.println("   Client socket FD:", client);
+    
+    // Close connection
+    net.close(client);
+    std.println("   [SUCCESS] Connection closed");
+} else {
+    std.println("   [ERROR] Failed to connect");
+}
+
+std.println("\n=== Test completed ===");
+

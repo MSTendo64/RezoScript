@@ -1,0 +1,26 @@
+use std;
+
+// Basic thread test
+std.println("=== Threads Test ===");
+
+fnc worker(id, count) {
+    std.println("Thread", id, "started");
+    var sum = 0;
+    for (var i = 0; i < count; i = i + 1) {
+        sum = sum + i;
+    }
+    std.println("Thread", id, "finished, sum =", sum);
+    return sum;
+}
+
+std.println("Creating threads...");
+var t1 = thread.create(worker, 1, 10);
+var t2 = thread.create(worker, 2, 10);
+
+std.println("Waiting for completion...");
+var r1 = thread.join(t1);
+var r2 = thread.join(t2);
+
+std.println("Results: t1 =", r1, "t2 =", r2);
+std.println("=== Test completed ===");
+

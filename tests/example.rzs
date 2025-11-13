@@ -1,0 +1,39 @@
+use std;
+
+fnc main() {
+    std.println("Hello, world!");
+    
+    var x = 10;
+    var y = 20;
+    var sum = x + y;
+    std.println("Sum:", sum);
+    
+    var result = std.sqrt(16);
+    std.println("Square root of 16:", result);
+    
+    var pi = std.pi();
+    std.println("Pi:", pi);
+    
+    var power = std.pow(2, 8);
+    std.println("2 to the power of 8:", power);
+
+    if(power == 251){
+        std.println("If statement works");
+    }else{
+        std.println("If else statement works");
+    }
+
+    var i = 0;
+
+    while(i < 10){
+        i = i + 1;
+        std.println("while works: ", i);
+    }
+
+    for (var j = 0; j < 10; j = j + 1){
+        std.println("for works: ", j);
+    }
+}
+
+main();
+

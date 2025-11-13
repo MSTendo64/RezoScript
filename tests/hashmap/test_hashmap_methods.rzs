@@ -1,0 +1,40 @@
+use std;
+
+// Test hashmap methods
+std.println("=== Hashmap Methods Test ===");
+
+var map = {"a": 1, "b": 2, "c": 3};
+std.println("Original hashmap:", map);
+std.println("Size:", map.size);
+
+// get
+std.println("map.get(\"a\") =", map.get("a"));
+std.println("map.get(\"x\") =", map.get("x")); // Non-existent key
+
+// set
+map.set("d", 4);
+std.println("After map.set(\"d\", 4):", map);
+std.println("Size:", map.size);
+
+// has/contains
+std.println("map.has(\"a\") =", map.has("a"));
+std.println("map.contains(\"a\") =", map.contains("a"));
+std.println("map.has(\"x\") =", map.has("x"));
+
+// remove
+map.remove("b");
+std.println("After map.remove(\"b\"):", map);
+std.println("Size:", map.size);
+
+// keys
+var keys = map.keys();
+std.println("Keys:", keys);
+std.println("Number of keys:", keys.length);
+
+// values
+var values = map.values();
+std.println("Values:", values);
+std.println("Number of values:", values.length);
+
+std.println("=== Test completed ===");
+

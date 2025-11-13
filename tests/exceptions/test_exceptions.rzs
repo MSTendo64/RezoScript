@@ -1,0 +1,129 @@
+use std;
+
+// Full exception system test
+std.println("=== Exception System Test ===");
+
+// Test 1: Simple try-catch
+std.println("\nTest 1: Simple try-catch");
+try {
+    std.println("  In try block");
+    throw "Error in try block";
+    std.println("  This should not execute");
+} catch (e) {
+    std.println("  Caught exception:", e);
+}
+std.println("  After try-catch");
+
+// Test 2: Try without exception
+std.println("\nTest 2: Try without exception");
+try {
+    std.println("  In try block without errors");
+} catch (e) {
+    std.println("  This should not execute");
+}
+std.println("  After try-catch");
+
+// Test 3: Try-catch-finally
+std.println("\nTest 3: Try-catch-finally");
+var finallyExecuted = 0;
+try {
+    std.println("  In try block");
+    throw "Error";
+} catch (e) {
+    std.println("  In catch block, exception:", e);
+} finally {
+    finallyExecuted = 1;
+    std.println("  In finally block");
+}
+std.println("  finallyExecuted =", finallyExecuted);
+
+// Test 4: Try-finally without catch
+std.println("\nTest 4: Try-finally without catch");
+try {
+    std.println("  In try block");
+    std.println("  No errors");
+} finally {
+    std.println("  In finally block");
+}
+
+// Test 5: Try-finally with exception (exception is rethrown)
+std.println("\nTest 5: Try-finally with exception");
+try {
+    try {
+        std.println("  Inner try");
+        throw "Exception in finally test";
+    } finally {
+        std.println("  Inner finally executed");
+    }
+} catch (e) {
+    std.println("  Outer catch caught:", e);
+}
+
+// Test 6: Nested try-catch
+std.println("\nTest 6: Nested try-catch");
+try {
+    std.println("  Outer try");
+    try {
+        std.println("    Inner try");
+        throw "Inner error";
+    } catch (inner) {
+        std.println("    Inner catch:", inner);
+    }
+    std.println("  After inner try-catch");
+} catch (outer) {
+    std.println("  Outer catch:", outer);
+}
+
+// Test 7: Exception propagation through functions
+std.println("\nTest 7: Exception propagation through functions");
+fnc throwError() {
+    throw "Error from function";
+}
+
+try {
+    throwError();
+} catch (e) {
+    std.println("  Caught exception from function:", e);
+}
+
+// Test 8: Exception with different data types
+std.println("\nTest 8: Exception with different types");
+try {
+    throw 42;
+} catch (e) {
+    std.println("  Caught number as exception:", e);
+}
+
+try {
+    throw true;
+} catch (e) {
+    std.println("  Caught boolean as exception:", e);
+}
+
+// Test 9: Exception in loop
+std.println("\nTest 9: Exception in loop");
+var count = 0;
+for (var i = 0; i < 5; i = i + 1) {
+    try {
+        if (i == 3) {
+            throw "Error on iteration 3";
+        }
+        count = count + 1;
+    } catch (e) {
+        std.println("  Caught in loop on iteration", i, ":", e);
+    }
+}
+std.println("  Successful iterations:", count);
+
+// Test 10: Exception in condition
+std.println("\nTest 10: Exception in condition");
+var x = 10;
+if (x > 5) {
+    try {
+        throw "Error in condition";
+    } catch (e) {
+        std.println("  Caught in condition:", e);
+    }
+}
+
+std.println("\n=== All exception tests completed ===");

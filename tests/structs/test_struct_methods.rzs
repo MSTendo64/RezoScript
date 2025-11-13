@@ -1,0 +1,42 @@
+use std;
+
+// Test struct operations
+std.println("=== Struct Test ===");
+
+struct Point {
+    x, y
+}
+
+var p1 = Point { x = 10, y = 20 };
+std.println("p1.x =", p1.x, "p1.y =", p1.y);
+
+p1.x = 30;
+p1.y = 40;
+std.println("After modification: p1.x =", p1.x, "p1.y =", p1.y);
+
+struct Person {
+    name, age
+}
+
+var person = Person { name = "John", age = 25 };
+std.println("person.name =", person.name);
+std.println("person.age =", person.age);
+
+person.age = 26;
+std.println("After modification: person.age =", person.age);
+
+// Nested structures
+struct Rectangle {
+    topLeft, bottomRight
+}
+
+var rect = Rectangle {
+    topLeft = Point { x = 0, y = 0 },
+    bottomRight = Point { x = 100, y = 100 }
+};
+
+std.println("rect.topLeft.x =", rect.topLeft.x);
+std.println("rect.bottomRight.y =", rect.bottomRight.y);
+
+std.println("=== Test completed ===");
+

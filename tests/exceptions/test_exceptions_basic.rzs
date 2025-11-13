@@ -1,0 +1,37 @@
+use std;
+
+// Basic exception test
+std.println("=== Exceptions Test ===");
+
+// Simple exception
+try {
+    throw "Error!";
+} catch (e) {
+    std.println("Caught exception:", e);
+}
+
+// Exception in function
+fnc divide(a, b) {
+    if (b == 0) {
+        throw "Division by zero!";
+    }
+    return a / b;
+}
+
+try {
+    var result = divide(10, 0);
+    std.println("Result:", result);
+} catch (e) {
+    std.println("Division error:", e);
+}
+
+// Successful execution
+try {
+    var result = divide(10, 2);
+    std.println("Result:", result);
+} catch (e) {
+    std.println("Error:", e);
+}
+
+std.println("=== Test completed ===");
+

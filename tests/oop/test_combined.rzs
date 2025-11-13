@@ -1,0 +1,112 @@
+use std;
+
+// Complex test: arrays of structures and structures with arrays
+std.println("=== Complex Test: Arrays and Structures ===");
+
+// Declare structures
+struct Point {
+    x, y
+}
+
+struct Student {
+    name, average
+}
+
+// Test 1: Array of Point structures
+var points = [
+    Point { x = 1, y = 2 },
+    Point { x = 3, y = 4 },
+    Point { x = 5, y = 6 }
+];
+
+std.println("Points array:");
+for (var i = 0; i < points.length; i = i + 1) {
+    var p = points[i];
+    std.println("  Point", i, ": x =", p.x, ", y =", p.y);
+}
+
+// Test 2: Add new point
+points.add(Point { x = 7, y = 8 });
+std.println("\nAfter adding point (7, 8):");
+std.println("Array length:", points.length);
+var lastPoint = points[points.length - 1];
+std.println("Last point: x =", lastPoint.x, ", y =", lastPoint.y);
+
+// Test 3: Modify point in array
+var firstPoint = points[0];
+firstPoint.x = 10;
+firstPoint.y = 20;
+std.println("\nAfter modifying first point:");
+std.println("First point: x =", points[0].x, ", y =", points[0].y);
+
+// Test 4: Function for working with points array
+fnc calculateDistance(p1, p2) {
+    var dx = p1.x - p2.x;
+    var dy = p1.y - p2.y;
+    return std.sqrt(dx * dx + dy * dy);
+}
+
+var p1 = points[0];
+var p2 = points[1];
+var dist = calculateDistance(p1, p2);
+std.println("\nDistance between points [0] and [1]:", dist);
+
+// Test 5: Search in structures array
+std.println("\nSearching for point with x = 5:");
+for (var i = 0; i < points.length; i = i + 1) {
+    var p = points[i];
+    if (p.x == 5) {
+        std.println("  Found point at index", i, ": x =", p.x, ", y =", p.y);
+    }
+}
+
+// Test 6: Sum coordinates of all points
+var sumX = 0;
+var sumY = 0;
+for (var i = 0; i < points.length; i = i + 1) {
+    var p = points[i];
+    sumX = sumX + p.x;
+    sumY = sumY + p.y;
+}
+std.println("\nSum of all x:", sumX);
+std.println("Sum of all y:", sumY);
+
+// Test 7: Students array
+var students = [
+    Student { name = "Ivan", average = 4.5 },
+    Student { name = "Maria", average = 5.0 },
+    Student { name = "Peter", average = 4.0 }
+];
+
+std.println("\nStudents array:");
+for (var i = 0; i < students.length; i = i + 1) {
+    var s = students[i];
+    std.println("  Student", i, ":", s.name, ", average:", s.average);
+}
+
+// Test 8: Add new student
+students.add(Student { name = "Anna", average = 4.8 });
+std.println("\nAfter adding student:");
+std.println("Number of students:", students.length);
+
+// Test 9: Search student with maximum average
+var maxAvg = 0;
+var bestStudent = "";
+for (var i = 0; i < students.length; i = i + 1) {
+    var s = students[i];
+    if (s.average > maxAvg) {
+        maxAvg = s.average;
+        bestStudent = s.name;
+    }
+}
+std.println("Best student:", bestStudent, "with average:", maxAvg);
+
+// Test 10: Calculate average of all students
+var totalAvg = 0;
+for (var i = 0; i < students.length; i = i + 1) {
+    totalAvg = totalAvg + students[i].average;
+}
+var classAvg = totalAvg / students.length;
+std.println("Class average:", classAvg);
+
+std.println("\n=== All complex tests passed ===");

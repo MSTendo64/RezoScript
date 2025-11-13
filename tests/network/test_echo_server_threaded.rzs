@@ -1,0 +1,50 @@
+use std;
+
+// Multithreaded TCP echo server
+
+std.println("=== Multithreaded TCP Echo Server ===");
+
+// Client handler function
+fnc handleClient(clientSocket) {
+    std.println("   [INFO] New client connected");
+    
+    // Get data from client
+    var data = net.receive(clientSocket, 1024);
+    std.println("   [INFO] Received:", data);
+    
+    // Send echo response
+    var echo = "Echo: " + data;
+    net.send(clientSocket, echo);
+    std.println("   [INFO] Sent:", echo);
+    
+    // Close connection with client
+    net.close(clientSocket);
+    std.println("   [INFO] Client disconnected");
+}
+
+// Create server
+std.println("\n1. Creating TCP server on port 9001...");
+var server = net.createServer("127.0.0.1", 9001);
+if (server) {
+    std.println("   [SUCCESS] Server created");
+    std.println("   Server socket FD:", server);
+    std.println("   [INFO] Server waiting for connections...");
+    std.println("   [INFO] (Note: for full functionality need to connect a client)");
+    std.println("   [INFO] (Use: echo 'Hello' | nc 127.0.0.1 9001)");
+    
+    // In real application there would be a loop:
+    // while (true) {
+    //     var client = net.accept(server);
+    //     thread.spawn(handleClient, client);
+    // }
+    
+    // For demonstration just close the server
+    std.println("\n2. Closing server (for demonstration)...");
+    net.close(server);
+    std.println("   [SUCCESS] Server closed");
+} else {
+    std.println("   [ERROR] Failed to create server");
+}
+
+std.println("\n=== Test completed ===");
+

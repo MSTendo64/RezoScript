@@ -1,0 +1,23 @@
+// Module B for testing
+
+export fnc multiply(a, b) {
+    return a * b;
+}
+
+export fnc add(a, b) {
+    return a + b;
+}
+
+export fnc publicFunction(x) {
+    return x * 2;
+}
+
+export fnc usePrivate(x) {
+    return privateFunction(x);
+}
+
+fnc privateFunction(x) {
+    return x + 10;
+}
+
+var moduleName = "ModuleB";

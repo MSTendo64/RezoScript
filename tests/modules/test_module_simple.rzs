@@ -1,0 +1,5 @@
+use "moduleB.script";
+
+var result1 = publicFunction(5);
+var result2 = multiply(3, 4);
+

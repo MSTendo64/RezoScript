@@ -1,0 +1,42 @@
+use std;
+use file;
+
+// Test file operations
+std.println("=== File Operations Test ===");
+
+var testFile = "test_file.txt";
+var content = "Hello, RezoScript!";
+
+// Check if file exists
+if (file.exists(testFile)) {
+    file.remove(testFile);
+}
+
+// Write file
+file.write(testFile, content);
+std.println("File written");
+
+// Check existence
+std.println("File exists:", file.exists(testFile));
+std.println("Is file:", file.isFile(testFile));
+std.println("Is directory:", file.isDir(testFile));
+
+// Read file
+var readContent = file.read(testFile);
+std.println("Read:", readContent);
+
+// Append to file
+file.append(testFile, "\nNew line");
+var newContent = file.read(testFile);
+std.println("After append:", newContent);
+
+// Rename file
+file.rename(testFile, "test_file_renamed.txt");
+std.println("File renamed, exists:", file.exists("test_file_renamed.txt"));
+
+// Remove file
+file.remove("test_file_renamed.txt");
+std.println("File removed, exists:", file.exists("test_file_renamed.txt"));
+
+std.println("=== Test completed ===");
+

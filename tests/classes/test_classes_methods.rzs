@@ -1,0 +1,46 @@
+use std;
+
+// Test class methods
+std.println("=== Class Methods Test ===");
+
+class Calculator {
+    result
+    
+    Calculator() {
+        this.result = 0;
+    }
+    
+    fnc add(value) {
+        this.result = this.result + value;
+        return this.result;
+    }
+    
+    fnc subtract(value) {
+        this.result = this.result - value;
+        return this.result;
+    }
+    
+    fnc multiply(value) {
+        this.result = this.result * value;
+        return this.result;
+    }
+    
+    fnc getResult() {
+        return this.result;
+    }
+}
+
+var calc = Calculator();
+std.println("Initial result:", calc.getResult());
+
+calc.add(10);
+std.println("After add(10):", calc.getResult());
+
+calc.multiply(2);
+std.println("After multiply(2):", calc.getResult());
+
+calc.subtract(5);
+std.println("After subtract(5):", calc.getResult());
+
+std.println("=== Test completed ===");
+

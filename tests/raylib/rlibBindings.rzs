@@ -1,0 +1,85 @@
+use std;
+use lib;
+
+// Load raylib library
+uselib "tests/libs/libraylib.so.5.5.0";
+
+// Path to raylib library
+var raylib_path = "tests/libs/libraylib.so.5.5.0";
+
+// Define Color structure for working with raylib colors
+struct Color {
+    r, g, b, a
+}
+
+// Register main raylib functions
+lib.getFunction(raylib_path, "InitWindow", "InitWindow");
+lib.getFunction(raylib_path, "WindowShouldClose", "WindowShouldClose");
+lib.getFunction(raylib_path, "BeginDrawing", "BeginDrawing");
+lib.getFunction(raylib_path, "ClearBackground", "ClearBackground");
+lib.getFunction(raylib_path, "DrawCircle", "DrawCircle");
+lib.getFunction(raylib_path, "DrawRectangle", "DrawRectangle");
+lib.getFunction(raylib_path, "EndDrawing", "EndDrawing");
+lib.getFunction(raylib_path, "CloseWindow", "CloseWindow");
+
+// Function for creating Color from RGBA components
+export fnc CreateColor(r, g, b, a) {
+    return Color { r = r, g = g, b = b, a = a };
+}
+
+// Predefined colors (standard raylib colors)
+export var RED = Color { r = 230, g = 41, b = 55, a = 255 };
+export var GREEN = Color { r = 0, g = 228, b = 48, a = 255 };
+export var BLUE = Color { r = 0, g = 121, b = 241, a = 255 };
+export var YELLOW = Color { r = 253, g = 249, b = 0, a = 255 };
+export var PURPLE = Color { r = 200, g = 122, b = 255, a = 255 };
+export var ORANGE = Color { r = 255, g = 161, b = 0, a = 255 };
+export var PINK = Color { r = 255, g = 109, b = 194, a = 255 };
+export var WHITE = Color { r = 255, g = 255, b = 255, a = 255 };
+export var BLACK = Color { r = 0, g = 0, b = 0, a = 255 };
+export var GRAY = Color { r = 130, g = 130, b = 130, a = 255 };
+export var DARKGRAY = Color { r = 80, g = 80, b = 80, a = 255 };
+export var LIGHTGRAY = Color { r = 200, g = 200, b = 200, a = 255 };
+
+// Functions for working with Color structure
+// These functions take Color structure and extract RGBA components
+
+// ClearBackground with Color structure
+export fnc ClearBackgroundColor(color) {
+    var r = color.r;
+    var g = color.g;
+    var b = color.b;
+    var a = color.a;
+    return ClearBackground(r, g, b, a);
+}
+
+// DrawCircle with Color structure
+export fnc DrawCircleColor(centerX, centerY, radius, color) {
+    var r = color.r;
+    var g = color.g;
+    var b = color.b;
+    var a = color.a;
+    return DrawCircle(centerX, centerY, radius, r, g, b, a);
+}
+
+// DrawRectangle with Color structure
+export fnc DrawRectangleColor(x, y, width, height, color) {
+    var r = color.r;
+    var g = color.g;
+    var b = color.b;
+    var a = color.a;
+    return DrawRectangle(x, y, width, height, r, g, b, a);
+}
+
+// Backward compatibility: functions with separate RGBA components
+export fnc ClearBackgroundRGBA(r, g, b, a) {
+    return ClearBackground(r, g, b, a);
+}
+
+export fnc DrawCircleRGBA(centerX, centerY, radius, r, g, b, a) {
+    return DrawCircle(centerX, centerY, radius, r, g, b, a);
+}
+
+export fnc DrawRectangleRGBA(x, y, width, height, r, g, b, a) {
+    return DrawRectangle(x, y, width, height, r, g, b, a);
+}

@@ -1,0 +1,25 @@
+use std;
+
+// Simple class test
+std.println("=== Simple Classes Test ===");
+
+class Test {
+    value
+    
+    Test(v) {
+        this.value = v;
+    }
+    
+    fnc get() {
+        return this.value;
+    }
+}
+
+var t = Test(42);
+std.println("Object created");
+
+var val = t.get();
+std.println("Value:", val);
+
+std.println("=== Test completed ===");
+

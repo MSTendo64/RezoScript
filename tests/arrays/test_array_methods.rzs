@@ -1,0 +1,37 @@
+use std;
+
+// Test array methods
+std.println("=== Array Methods Test ===");
+
+var arr = [1, 2, 3];
+std.println("Original array, length:", arr.length);
+
+// add/push
+arr.add(4);
+std.println("After add(4), length:", arr.length);
+arr.push(5);
+std.println("After push(5), length:", arr.length);
+
+// get
+std.println("arr.get(0) =", arr.get(0));
+std.println("arr.get(2) =", arr.get(2));
+
+// set
+arr.set(0, 10);
+std.println("After set(0, 10), arr[0] =", arr.get(0));
+
+// remove
+arr.remove(1);
+std.println("After remove(1), length:", arr.length);
+std.println("arr[0] =", arr.get(0));
+std.println("arr[1] =", arr.get(1));
+
+// Access by index
+std.println("arr[0] =", arr[0]);
+arr[0] = 100;
+std.println("After arr[0] = 100, arr[0] =", arr[0]);
+arr[1] = 200;
+std.println("After arr[1] = 200, arr[1] =", arr[1]);
+
+std.println("=== Test completed ===");
+

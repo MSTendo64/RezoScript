@@ -1,0 +1,42 @@
+use std;
+
+// Test complex expressions
+std.println("=== Complex Expressions Test ===");
+
+// Operator precedence
+var result1 = 2 + 3 * 4;
+std.println("2 + 3 * 4 =", result1);
+
+var result2 = (2 + 3) * 4;
+std.println("(2 + 3) * 4 =", result2);
+
+var result3 = 10 - 2 - 3;
+std.println("10 - 2 - 3 =", result3);
+
+var result4 = 10 / 2 / 2;
+std.println("10 / 2 / 2 =", result4);
+
+// Logical expressions
+var a = 10;
+var b = 5;
+var c = 15;
+
+std.println("a =", a, "b =", b, "c =", c);
+std.println("a > b && b < c:", a > b && b < c);
+std.println("a > b || b > c:", a > b || b > c);
+std.println("!(a > b):", !(a > b));
+
+// Nested expressions
+var x = (a + b) * (c - b);
+std.println("(a + b) * (c - b) =", x);
+
+// Function calls in expressions
+fnc square(n) {
+    return n * n;
+}
+
+var y = square(5) + square(3);
+std.println("square(5) + square(3) =", y);
+
+std.println("=== Test completed ===");
+

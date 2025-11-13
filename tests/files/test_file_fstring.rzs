@@ -1,0 +1,60 @@
+use std;
+use file;
+
+// Test file library and f-strings
+
+std.println("=== File Library and F-strings Test ===");
+
+// Test f-strings
+var name = "World";
+var number = 42;
+var greeting = f"Hello, {name}! The answer is {number}";
+std.println(greeting);
+
+// Test file operations
+var testFile = "tests/test_output.txt";
+
+// Check if file exists
+if (file.exists(testFile)) {
+    std.println("File exists, removing it");
+    file.remove(testFile);
+}
+
+// Create new file
+var content = f"This is a test file\nCreated with f-string\nNumber: {number}";
+if (file.write(testFile, content)) {
+    std.println("File created successfully");
+} else {
+    std.println("Error creating file");
+}
+
+// Read file
+var readContent = file.read(testFile);
+if (readContent) {
+    std.println("File contents:");
+    std.println(readContent);
+}
+
+// Append to file
+var appendText = f"\nAdded: {name}";
+file.append(testFile, appendText);
+
+// Check directory
+var cwd = file.getCwd();
+std.println("Current directory:", cwd);
+
+// Check if path is a file
+if (file.isFile(testFile)) {
+    std.println("This is a file");
+}
+
+// Get filename
+var baseName = file.getBaseName(testFile);
+std.println("File name:", baseName);
+
+// Get directory
+var dir = file.getDir(testFile);
+std.println("File directory:", dir);
+
+std.println("=== Test completed ===");
+

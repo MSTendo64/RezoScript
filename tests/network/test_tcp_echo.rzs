@@ -1,0 +1,21 @@
+use std;
+
+// TCP echo server and client test
+
+std.println("=== TCP Echo Server Test ===");
+
+// Create server on port 8080
+var server = net.createServer("127.0.0.1", 8080);
+if (!server) {
+    std.println("[ERROR] Failed to create server");
+} else {
+    std.println("[SUCCESS] Server created on port 8080");
+    std.println("Server socket:", server);
+    
+    // Close server
+    net.close(server);
+    std.println("[SUCCESS] Server closed");
+}
+
+std.println("=== Test completed ===");
+

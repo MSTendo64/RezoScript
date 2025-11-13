@@ -1,0 +1,34 @@
+use std;
+
+// Test arithmetic operations
+std.println("=== Arithmetic Test ===");
+
+var a = 10;
+var b = 5;
+
+std.println("a =", a);
+std.println("b =", b);
+std.println("a + b =", a + b);
+std.println("a - b =", a - b);
+std.println("a * b =", a * b);
+std.println("a / b =", a / b);
+std.println("a % b =", a % b);
+
+// Test with negative numbers
+var c = -10;
+var d = 3;
+std.println("c =", c);
+std.println("d =", d);
+std.println("c + d =", c + d);
+std.println("c * d =", c * d);
+
+// Test with fractional numbers
+var e = 10.5;
+var f = 2.5;
+std.println("e =", e);
+std.println("f =", f);
+std.println("e + f =", e + f);
+std.println("e / f =", e / f);
+
+std.println("=== Test completed ===");
+

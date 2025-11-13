@@ -1,0 +1,24 @@
+use std;
+
+// Simple multithreading test
+
+std.println("=== Simple Threads Test ===");
+
+// Simple function
+fnc simpleWorker(id) {
+    std.println("Thread", id, "started");
+    thread.sleep(0.1);
+    std.println("Thread", id, "finished");
+    return id * 10;
+}
+
+std.println("Creating thread...");
+var threadId = thread.create(simpleWorker, 1);
+std.println("Thread created, ID =", threadId);
+
+std.println("Waiting for completion...");
+var result = thread.join(threadId);
+std.println("Result:", result);
+
+std.println("=== Test completed ===");
+

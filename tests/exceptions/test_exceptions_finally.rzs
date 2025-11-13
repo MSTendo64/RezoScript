@@ -1,0 +1,26 @@
+use std;
+
+// Test finally blocks
+std.println("=== Finally Test ===");
+
+// Finally without exception
+try {
+    std.println("In try block");
+} catch (e) {
+    std.println("In catch block:", e);
+} finally {
+    std.println("In finally block");
+}
+
+// Finally with exception
+try {
+    std.println("In try block");
+    throw "Exception!";
+} catch (e) {
+    std.println("In catch block:", e);
+} finally {
+    std.println("In finally block (after exception)");
+}
+
+std.println("=== Test completed ===");
+

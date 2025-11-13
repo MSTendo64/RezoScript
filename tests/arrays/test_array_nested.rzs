@@ -1,0 +1,40 @@
+use std;
+
+// Test nested arrays
+std.println("=== Nested Arrays Test ===");
+
+// Array of arrays
+var matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+std.println("3x3 matrix:");
+
+for (var i = 0; i < matrix.length; i = i + 1) {
+    var row = matrix[i];
+    std.println("Row", i, ":", row[0], row[1], row[2]);
+}
+
+// Access elements
+std.println("matrix[0][1] =", matrix[0][1]);
+std.println("matrix[2][0] =", matrix[2][0]);
+
+// Modify elements
+matrix[0][0] = 100;
+std.println("After matrix[0][0] = 100:", matrix[0][0]);
+
+// Array of structures
+struct Point {
+    x, y
+}
+
+var points = [
+    Point { x = 1, y = 2 },
+    Point { x = 3, y = 4 },
+    Point { x = 5, y = 6 }
+];
+
+std.println("Points array:");
+for (var i = 0; i < points.length; i = i + 1) {
+    std.println("  Point", i, ":", points[i].x, points[i].y);
+}
+
+std.println("=== Test completed ===");
+

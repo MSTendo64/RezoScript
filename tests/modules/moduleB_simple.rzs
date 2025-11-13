@@ -1,0 +1,6 @@
+// Simple module for testing
+
+public fnc testFunc(x) {
+    return x * 2;
+}
+

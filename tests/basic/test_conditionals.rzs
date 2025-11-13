@@ -1,0 +1,41 @@
+use std;
+
+// Test conditional statements
+std.println("=== Conditionals Test ===");
+
+var x = 10;
+
+if (x > 5) {
+    std.println("x is greater than 5");
+} else {
+    std.println("x is not greater than 5");
+}
+
+if (x < 5) {
+    std.println("x is less than 5");
+} else {
+    std.println("x is not less than 5");
+}
+
+// Nested conditions
+var y = 20;
+if (x > 5) {
+    if (y > 15) {
+        std.println("x > 5 and y > 15");
+    } else {
+        std.println("x > 5, but y <= 15");
+    }
+}
+
+// if-else chain
+var z = 0;
+if (z > 0) {
+    std.println("z is positive");
+} else if (z < 0) {
+    std.println("z is negative");
+} else {
+    std.println("z is zero");
+}
+
+std.println("=== Test completed ===");
+

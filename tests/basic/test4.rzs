@@ -1,0 +1,7 @@
+use std;
+
+var x = 10;
+std.println("x =", x);
+var y = x + 5;
+std.println("y =", y);
+

@@ -1,0 +1,38 @@
+use std;
+
+// Test loops
+std.println("=== Loops Test ===");
+
+// While loop
+std.println("--- While loop ---");
+var i = 0;
+while (i < 5) {
+    std.println("i =", i);
+    i = i + 1;
+}
+
+// For loop
+std.println("--- For loop ---");
+for (var j = 0; j < 5; j = j + 1) {
+    std.println("j =", j);
+}
+
+// For loop with condition
+std.println("--- For loop with condition ---");
+for (var k = 0; k < 10; k = k + 1) {
+    if (k > 5) {
+        break;
+    }
+    std.println("k =", k);
+}
+
+// Nested loops
+std.println("--- Nested loops ---");
+for (var a = 0; a < 3; a = a + 1) {
+    for (var b = 0; b < 3; b = b + 1) {
+        std.println("a =", a, "b =", b);
+    }
+}
+
+std.println("=== Test completed ===");
+

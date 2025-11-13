@@ -1,0 +1,51 @@
+use std;
+
+// Test hashmap operations
+std.println("=== Hashmap Operations Test ===");
+
+// Empty hashmap
+var empty = {};
+std.println("Empty hashmap:", empty);
+std.println("Size:", empty.size);
+
+// Hashmap with different value types
+var mixed = {
+    "number": 42,
+    "string": "hello",
+    "boolean": true,
+    "array": [1, 2, 3],
+    "nested": {"key": "value"}
+};
+
+std.println("Hashmap with different types:", mixed);
+std.println("mixed[\"number\"] =", mixed["number"]);
+std.println("mixed[\"string\"] =", mixed["string"]);
+std.println("mixed[\"boolean\"] =", mixed["boolean"]);
+std.println("mixed[\"array\"] =", mixed["array"]);
+std.println("mixed[\"nested\"] =", mixed["nested"]);
+
+// Iterate over keys
+var keys = mixed.keys();
+std.println("Hashmap keys:");
+for (var i = 0; i < keys.length; i = i + 1) {
+    var key = keys[i];
+    std.println("  ", key, ":", mixed.get(key));
+}
+
+// Update values
+mixed["number"] = 100;
+mixed.string = "world";
+std.println("After update:", mixed);
+
+// Remove all elements
+while (mixed.size > 0) {
+    var keys_to_remove = mixed.keys();
+    if (keys_to_remove.length > 0) {
+        mixed.remove(keys_to_remove[0]);
+    }
+}
+std.println("After removing all elements:", mixed);
+std.println("Size:", mixed.size);
+
+std.println("=== Test completed ===");
+

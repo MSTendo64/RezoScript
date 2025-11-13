@@ -1,0 +1,58 @@
+use std;
+
+// Full array test
+std.println("=== Array Test ===");
+
+// Test 1: Creation and basic operations
+var arr = [10, 20, 30, 40, 50];
+std.println("Array:", arr);
+std.println("Array length:", arr.length);
+
+// Test 2: Access elements
+std.println("Element [0]:", arr[0]);
+std.println("Element [2]:", arr[2]);
+std.println("Element [4]:", arr[4]);
+
+// Test 3: Modify elements
+arr[1] = 25;
+arr[3] = 45;
+std.println("After modifications:", arr);
+
+// Test 4: Add elements
+arr.add(60);
+arr.add(70);
+arr.push(80);
+std.println("After adding:", arr);
+std.println("New length:", arr.length);
+
+// Test 5: Use methods
+arr.set(0, 100);
+std.println("After arr.set(0, 100):", arr);
+
+var elem = arr.get(3);
+std.println("arr.get(3):", elem);
+
+// Test 6: Remove element
+arr.remove(2);
+std.println("After arr.remove(2):", arr);
+std.println("Length after removal:", arr.length);
+
+// Test 7: String array
+var words = ["hello", "world", "test"];
+std.println("String array:", words);
+words.add("new");
+std.println("After adding 'new':", words);
+
+// Test 8: Nested operations
+var numbers = [1, 2, 3];
+numbers.add(numbers[0] + numbers[1]);
+std.println("Array with calculations:", numbers);
+
+// Test 9: Iterate over array
+var sum = 0;
+for (var i = 0; i < arr.length; i = i + 1) {
+    sum = sum + arr[i];
+}
+std.println("Sum of array elements:", sum);
+
+std.println("\n=== All array tests passed ===");

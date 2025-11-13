@@ -1,0 +1,34 @@
+use std;
+
+// Basic hashmap test
+std.println("=== Hashmap Test ===");
+
+// Create hashmap
+var map = {"name": "RezoScript", "version": 1.0, "type": "interpreter"};
+std.println("Created hashmap:", map);
+
+// Access via []
+std.println("map[\"name\"] =", map["name"]);
+std.println("map[\"version\"] =", map["version"]);
+
+// Access via dot notation
+std.println("map.name =", map.name);
+std.println("map.version =", map.version);
+
+// Modify values
+map["name"] = "RezoScript v2.0";
+std.println("After modifying map[\"name\"]:", map["name"]);
+
+map.version = 2.0;
+std.println("After modifying map.version:", map.version);
+
+// Add new keys
+map["author"] = "Developer";
+map.language = "C";
+std.println("After adding keys:", map);
+
+// Hashmap size
+std.println("Hashmap size:", map.size);
+
+std.println("=== Test completed ===");
+

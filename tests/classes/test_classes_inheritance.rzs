@@ -1,0 +1,37 @@
+use std;
+
+// Test inheritance (if supported)
+// While just a composition test
+std.println("=== Class Composition Test ===");
+
+class Engine {
+    power
+    
+    Engine(power) {
+        this.power = power;
+    }
+    
+    fnc start() {
+        return "Engine started";
+    }
+}
+
+class Car {
+    brand, engine
+    
+    Car(brand, enginePower) {
+        this.brand = brand;
+        this.engine = Engine(enginePower);
+    }
+    
+    fnc start() {
+        return this.engine.start() + " - " + this.brand;
+    }
+}
+
+var car = Car("Toyota", 150);
+std.println(car.start());
+std.println("Engine power:", car.engine.power);
+
+std.println("=== Test completed ===");
+

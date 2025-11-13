@@ -1,0 +1,6 @@
+use std;
+public fnc test() {
+    return 42;
+}
+var x = test();
+std.println(x);

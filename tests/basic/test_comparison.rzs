@@ -1,0 +1,39 @@
+use std;
+
+// Test comparison operations
+std.println("=== Comparison Test ===");
+
+var a = 10;
+var b = 5;
+var c = 10;
+
+std.println("a =", a, "b =", b, "c =", c);
+std.println("a == b:", a == b);
+std.println("a == c:", a == c);
+std.println("a != b:", a != b);
+std.println("a > b:", a > b);
+std.println("a < b:", a < b);
+std.println("a >= b:", a >= b);
+std.println("a <= b:", a <= b);
+std.println("a >= c:", a >= c);
+std.println("a <= c:", a <= c);
+
+// Test with strings
+var s1 = "hello";
+var s2 = "world";
+var s3 = "hello";
+
+std.println("s1 == s2:", s1 == s2);
+std.println("s1 == s3:", s1 == s3);
+std.println("s1 != s2:", s1 != s2);
+
+// Test with boolean values
+var t = true;
+var f = false;
+
+std.println("t == true:", t == true);
+std.println("f == false:", f == false);
+std.println("t != f:", t != f);
+
+std.println("=== Test completed ===");
+

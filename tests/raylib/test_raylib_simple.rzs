@@ -1,0 +1,14 @@
+use std;
+std.println("1");
+uselib "tests/libs/libraylib.so.5.5.0";
+std.println("2");
+use lib;
+std.println("3");
+var path = "tests/libs/libraylib.so.5.5.0";
+std.println("4");
+lib.getFunction(path, "InitWindow", "InitWindow");
+std.println("5");
+lib.getFunction(path, "WindowShouldClose", "WindowShouldClose");
+std.println("6");
+std.println("Done");
+

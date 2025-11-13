@@ -1,0 +1,27 @@
+use std;
+use "../raylib/rlibBindings.rzs";
+
+// Test Color structure
+
+std.println("=== Color Structure Test ===");
+
+// Create colors
+var myColor = CreateColor(100, 150, 200, 255);
+var customColor = Color { r = 255, g = 128, b = 64, a = 255 };
+
+std.println("Created colors:");
+std.println("myColor: r =", myColor.r, "g =", myColor.g, "b =", myColor.b, "a =", myColor.a);
+std.println("customColor: r =", customColor.r, "g =", customColor.g, "b =", customColor.b, "a =", customColor.a);
+
+// Use predefined colors
+std.println("");
+std.println("Predefined colors:");
+std.println("RED: r =", RED.r, "g =", RED.g, "b =", RED.b, "a =", RED.a);
+std.println("GREEN: r =", GREEN.r, "g =", GREEN.g, "b =", GREEN.b, "a =", GREEN.a);
+std.println("BLUE: r =", BLUE.r, "g =", BLUE.g, "b =", BLUE.b, "a =", BLUE.a);
+std.println("WHITE: r =", WHITE.r, "g =", WHITE.g, "b =", WHITE.b, "a =", WHITE.a);
+
+std.println("");
+std.println("=== Test completed ===");
+std.println("Note: For full graphics test use test_raylib.rzs");
+

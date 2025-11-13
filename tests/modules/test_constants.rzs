@@ -1,0 +1,29 @@
+use std;
+use lib;
+
+// Example of using constants and structures from external libraries
+// Note: for real usage need library with exported constants
+
+std.println("=== Test constants and structures from libraries ===");
+
+// Example: get constant of type int
+// lib.getConstant("path/to/lib.so", "CONSTANT_NAME", "script_name", "int");
+// var myConstant = script_name;
+
+// Example: get constant of type string
+// lib.getConstant("path/to/lib.so", "VERSION_STRING", "version", "string");
+// std.println("Version:", version);
+
+// Example: get structure (as pointer)
+// lib.getStruct("path/to/lib.so", "MyStruct", "myStruct");
+// var structPtr = myStruct;
+
+std.println("=== Usage example ===");
+std.println("lib.getConstant(lib_path, const_name, script_name, type)");
+std.println("  type can be: 'int', 'float', 'double', 'string', 'char*', 'pointer', 'void*'");
+std.println("");
+std.println("lib.getStruct(lib_path, struct_name, script_name)");
+std.println("  Gets structure as pointer");
+std.println("");
+std.println("=== Test completed ===");
+

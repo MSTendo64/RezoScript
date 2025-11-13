@@ -1,0 +1,35 @@
+use std;
+
+// Test logical operations
+std.println("=== Logical Test ===");
+
+var a = true;
+var b = false;
+
+std.println("a =", a, "b =", b);
+std.println("a && b:", a && b);
+std.println("a && a:", a && a);
+std.println("a || b:", a || b);
+std.println("b || b:", b || b);
+std.println("!a:", !a);
+std.println("!b:", !b);
+
+// Test with numbers (truthy/falsy)
+var x = 10;
+var y = 0;
+
+std.println("x =", x, "y =", y);
+std.println("x && y:", x && y);
+std.println("x || y:", x || y);
+std.println("!x:", !x);
+std.println("!y:", !y);
+
+// Test with null
+var n = null;
+std.println("n =", n);
+std.println("n && a:", n && a);
+std.println("n || a:", n || a);
+std.println("!n:", !n);
+
+std.println("=== Test completed ===");
+

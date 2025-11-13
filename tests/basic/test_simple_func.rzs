@@ -1,0 +1,1 @@
+use std; public fnc test() { return 42; } std.println(test());

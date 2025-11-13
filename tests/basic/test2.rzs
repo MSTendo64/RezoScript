@@ -1,0 +1,8 @@
+use std;
+
+fnc main() {
+    std.println("Hello, world!");
+}
+
+main();
+

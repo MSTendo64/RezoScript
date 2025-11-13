@@ -1,0 +1,6 @@
+use std;
+use "moduleB.rzs";
+
+std.println("Checking function availability:");
+std.println("publicFunction available:", typeof(publicFunction));
+std.println("multiply available:", typeof(multiply));

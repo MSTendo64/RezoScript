@@ -1,0 +1,24 @@
+use std;
+
+// Load raylib
+uselib "tests/libs/libraylib.so.5.5.0" as raylib;
+
+std.println("=== Simple raylib test via uselib ===");
+std.println("");
+
+// Create window
+std.println("1. Creating window 800x600...");
+raylib.InitWindow(800, 600, "RezoScript + Raylib Test");
+std.println("   ✅ Window created");
+
+// Small delay to see the window
+std.println("2. Window open for 2 seconds...");
+thread.sleep(2);
+
+// Close window
+std.println("3. Closing window...");
+raylib.CloseWindow();
+std.println("   ✅ Window closed");
+
+std.println("");
+std.println("=== Test completed successfully! ===");

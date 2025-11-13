@@ -1,0 +1,39 @@
+use std;
+
+// Test array operations
+std.println("=== Array Operations Test ===");
+
+// Create array
+var arr = [1, 2, 3, 4, 5];
+std.println("Original array, length:", arr.length);
+
+// Iterate over array
+std.println("Array elements:");
+for (var i = 0; i < arr.length; i = i + 1) {
+    std.println("  arr[", i, "] =", arr[i]);
+}
+
+// Modify elements
+arr[0] = 10;
+arr[1] = 20;
+std.println("After modification:");
+std.println("  arr[0] =", arr[0]);
+std.println("  arr[1] =", arr[1]);
+
+// String array
+var names = ["Alice", "Bob", "Charlie"];
+std.println("Names array:");
+for (var i = 0; i < names.length; i = i + 1) {
+    std.println("  ", names[i]);
+}
+
+// Multidimensional array (array of arrays)
+var matrix = [[1, 2], [3, 4], [5, 6]];
+std.println("Matrix:");
+for (var i = 0; i < matrix.length; i = i + 1) {
+    var row = matrix[i];
+    std.println("  Row", i, ":", row[0], row[1]);
+}
+
+std.println("=== Test completed ===");
+

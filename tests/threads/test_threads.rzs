@@ -1,0 +1,68 @@
+use std;
+
+// Test multithreading and asynchrony
+
+std.println("=== Multithreading Test ===");
+
+// Simple function to execute in thread
+fnc worker(id, count) {
+    std.println("Thread", id, "started");
+    var sum = 0;
+    for (var i = 0; i < count; i = i + 1) {
+        sum = sum + i;
+        thread.sleep(0.01); // Small delay
+    }
+    std.println("Thread", id, "finished, sum =", sum);
+    return sum;
+}
+
+// Test 1: Create and wait for threads
+std.println("\n--- Test 1: Creating threads ---");
+var t1 = thread.create(worker, 1, 100);
+var t2 = thread.create(worker, 2, 100);
+var t3 = thread.create(worker, 3, 100);
+
+std.println("Created 3 threads, waiting for completion...");
+
+var result1 = thread.join(t1);
+var result2 = thread.join(t2);
+var result3 = thread.join(t3);
+
+std.println("Results:");
+std.println("  Thread 1:", result1);
+std.println("  Thread 2:", result2);
+std.println("  Thread 3:", result3);
+
+// Test 2: Additional thread
+std.println("\n--- Test 2: Additional thread ---");
+var t4 = thread.create(worker, 4, 50);
+var result4 = thread.join(t4);
+std.println("Thread 4 result:", result4);
+
+// Test 3: Mutexes for synchronization
+std.println("\n--- Test 3: Mutexes ---");
+var sharedCounter = 0;
+var mutex = mutex.create();
+
+fnc incrementCounter(id, times) {
+    for (var i = 0; i < times; i = i + 1) {
+        mutex.lock(mutex);
+        sharedCounter = sharedCounter + 1;
+        std.println("Thread", id, "incremented counter to", sharedCounter);
+        mutex.unlock(mutex);
+        thread.sleep(0.01);
+    }
+}
+
+var t5 = thread.create(incrementCounter, 5, 10);
+var t6 = thread.create(incrementCounter, 6, 10);
+
+thread.join(t5);
+thread.join(t6);
+
+std.println("Final counter value:", sharedCounter);
+
+mutex.destroy(mutex);
+
+std.println("\n=== Test completed ===");
+

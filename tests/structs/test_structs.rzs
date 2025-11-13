@@ -1,0 +1,67 @@
+use std;
+
+// Full struct test
+std.println("=== Struct Test ===");
+
+// Test 1: Basic Point structure
+struct Point {
+    x, y
+}
+
+var p1 = Point { x = 10, y = 20 };
+var p2 = Point { x = 30, y = 40 };
+
+std.println("Point p1: x =", p1.x, ", y =", p1.y);
+std.println("Point p2: x =", p2.x, ", y =", p2.y);
+
+// Test 2: Modify fields
+p1.x = 15;
+p1.y = 25;
+std.println("After modifying p1: x =", p1.x, ", y =", p1.y);
+
+// Test 3: Person structure
+struct Person {
+    name, age, city
+}
+
+var person1 = Person { name = "John", age = 25, city = "Moscow" };
+var person2 = Person { name = "Mary", age = 30, city = "St. Petersburg" };
+
+std.println("\nPerson 1:", person1.name, ", age:", person1.age, ", city:", person1.city);
+std.println("Person 2:", person2.name, ", age:", person2.age, ", city:", person2.city);
+
+// Test 4: Modify struct fields
+person1.age = 26;
+person2.city = "Kazan";
+std.println("After modifications:");
+std.println("Person 1, age:", person1.age);
+std.println("Person 2, city:", person2.city);
+
+// Test 5: Rectangle structure with calculations
+struct Rectangle {
+    width, height
+}
+
+var rect = Rectangle { width = 10, height = 5 };
+var area = rect.width * rect.height;
+std.println("\nRectangle: width =", rect.width, ", height =", rect.height);
+std.println("Area:", area);
+
+// Test 6: Create structure with calculations
+var rect2 = Rectangle { width = rect.width * 2, height = rect.height * 2 };
+std.println("Scaled rectangle: width =", rect2.width, ", height =", rect2.height);
+var area2 = rect2.width * rect2.height;
+std.println("Scaled area:", area2);
+
+// Test 7: Structure with multiple fields
+struct Student {
+    name, grade1, grade2, grade3
+}
+
+var student = Student { name = "Alex", grade1 = 5, grade2 = 4, grade3 = 5 };
+var avg = (student.grade1 + student.grade2 + student.grade3) / 3;
+std.println("\nStudent:", student.name);
+std.println("Grades:", student.grade1, ",", student.grade2, ",", student.grade3);
+std.println("Average grade:", avg);
+
+std.println("\n=== All struct tests passed ===");

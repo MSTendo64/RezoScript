@@ -1,0 +1,19 @@
+use std;
+
+// Test exports from modules
+std.println("=== Module exports test ===");
+
+// Import module with exported functions
+use "modules/moduleB.rzs";
+
+// Use exported functions
+if (multiply) {
+    std.println("multiply(5, 6) =", multiply(5, 6));
+}
+
+if (add) {
+    std.println("add(10, 20) =", add(10, 20));
+}
+
+std.println("=== Test completed ===");
+

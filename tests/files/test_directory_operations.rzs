@@ -1,0 +1,51 @@
+use std;
+use file;
+
+// Test directory operations
+std.println("=== Directory Test ===");
+
+var testDir = "test_dir";
+var testSubDir = "test_dir/subdir";
+
+// Create directory
+if (file.exists(testDir)) {
+    file.rmdir(testDir);
+}
+
+file.mkdir(testDir);
+std.println("Directory created, exists:", file.exists(testDir));
+std.println("Is directory:", file.isDir(testDir));
+
+// Create nested directory
+file.mkdir(testSubDir);
+std.println("Nested directory created");
+
+// Create file in directory
+var testFile = testDir + "/test.txt";
+file.write(testFile, "Test file");
+
+// List files
+var files = file.listDir(testDir);
+std.println("Files in directory:");
+for (var i = 0; i < files.length; i = i + 1) {
+    std.println("  -", files[i]);
+}
+
+// Current directory
+var cwd = file.getCwd();
+std.println("Current directory:", cwd);
+
+// Get directory and filename
+var dir = file.getDir(testFile);
+var base = file.getBaseName(testFile);
+std.println("File directory:", dir);
+std.println("File name:", base);
+
+// Cleanup
+file.remove(testFile);
+file.rmdir(testSubDir);
+file.rmdir(testDir);
+std.println("Directory removed, exists:", file.exists(testDir));
+
+std.println("=== Test completed ===");
+

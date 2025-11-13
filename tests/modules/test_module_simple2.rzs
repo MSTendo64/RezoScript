@@ -1,0 +1,7 @@
+use std;
+use "moduleB_simple.rzs";
+
+std.println("Module test");
+var result = testFunc(5);
+std.println("Result:", result);
+

@@ -1,0 +1,30 @@
+use std;
+
+// Test mutexes
+std.println("=== Mutex Test ===");
+
+var sharedCounter = 0;
+var mutex = mutex.create();
+
+fnc increment(id, times) {
+    for (var i = 0; i < times; i = i + 1) {
+        mutex.lock(mutex);
+        sharedCounter = sharedCounter + 1;
+        var current = sharedCounter;
+        mutex.unlock(mutex);
+        std.println("Thread", id, "incremented to", current);
+        thread.sleep(0.01);
+    }
+}
+
+var t1 = thread.create(increment, 1, 5);
+var t2 = thread.create(increment, 2, 5);
+
+thread.join(t1);
+thread.join(t2);
+
+std.println("Final value:", sharedCounter);
+mutex.destroy(mutex);
+
+std.println("=== Test completed ===");
+

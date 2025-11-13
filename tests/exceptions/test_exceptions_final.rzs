@@ -1,0 +1,129 @@
+use std;
+
+// Final complex exception system test
+std.println("=== Final Exception System Test ===");
+
+// Define functions in advance
+fnc level3() {
+    throw "Error from level 3";
+}
+
+fnc level2() {
+    level3();
+}
+
+fnc level1() {
+    level2();
+}
+
+// Test 1: Basic try-catch
+std.println("\n1. Basic try-catch:");
+try {
+    throw "Test error";
+} catch (e) {
+    std.println("   Caught:", e);
+}
+
+// Test 2: Try-catch-finally
+std.println("\n2. Try-catch-finally:");
+var counter = 0;
+try {
+    counter = counter + 1;
+    throw "Error";
+} catch (e) {
+    counter = counter + 1;
+} finally {
+    counter = counter + 1;
+}
+std.println("   Counter after try-catch-finally:", counter);
+
+// Test 3: Nested blocks
+std.println("\n3. Nested try-catch:");
+try {
+    try {
+        throw "Inner error";
+    } catch (inner) {
+        std.println("   Inner catch:", inner);
+    }
+    std.println("   Continue after inner catch");
+} catch (outer) {
+    std.println("   Outer catch:", outer);
+}
+
+// Test 4: Exceptions in functions
+std.println("\n4. Exceptions in functions:");
+fnc riskyFunction(value) {
+    if (value < 0) {
+        throw "Negative value";
+    }
+    return value * 2;
+}
+
+try {
+    var result = riskyFunction(-5);
+    std.println("   Result:", result);
+} catch (e) {
+    std.println("   Error in function:", e);
+}
+
+try {
+    var result = riskyFunction(10);
+    std.println("   Successful result:", result);
+} catch (e) {
+    std.println("   Error:", e);
+}
+
+// Test 5: Exceptions with arrays
+std.println("\n5. Exceptions with arrays:");
+var arr = [1, 2, 3];
+try {
+    var value = arr[10];
+    std.println("   Value:", value);
+} catch (e) {
+    std.println("   Array access error:", e);
+}
+
+// Test 6: Finally always executes
+std.println("\n6. Finally always executes:");
+var finallyFlag = 0;
+try {
+    throw "Error";
+} catch (e) {
+    std.println("   Error handled");
+} finally {
+    finallyFlag = 1;
+    std.println("   Finally executed, flag =", finallyFlag);
+}
+
+try {
+    std.println("   Normal execution");
+} finally {
+    finallyFlag = finallyFlag + 1;
+    std.println("   Finally executed, flag =", finallyFlag);
+}
+
+// Test 7: Exception propagation
+std.println("\n7. Exception propagation:");
+try {
+    level1();
+} catch (e) {
+    std.println("   Caught exception from level 3:", e);
+}
+
+// Test 8: Exceptions in loops
+std.println("\n8. Exceptions in loops:");
+var successCount = 0;
+for (var i = 0; i < 5; i = i + 1) {
+    try {
+        if (i == 2) {
+            throw "Error on step 2";
+        }
+        successCount = successCount + 1;
+    } catch (e) {
+        std.println("   Error on step", i);
+    }
+}
+std.println("   Successful iterations:", successCount);
+
+std.println("\n=== All tests completed successfully ===");
+

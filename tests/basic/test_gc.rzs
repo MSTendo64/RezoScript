@@ -1,0 +1,47 @@
+use std;
+use gc;
+
+std.println("=== Garbage Collector Test ===");
+
+// Check automatic mode (default)
+std.println("Automatic mode:", gc.getAutoMode());
+
+// Create many objects for GC testing
+std.println("Creating objects...");
+for (var i = 0; i < 100; i = i + 1) {
+    var x = i * 2;
+    var y = "string " + i;
+}
+
+std.println("Object count after creation:", gc.getObjectCount());
+
+// Force garbage collection
+std.println("Performing forced garbage collection...");
+gc.collect();
+
+std.println("Object count after collection:", gc.getObjectCount());
+
+// Switch to manual mode
+std.println("Switching to manual mode...");
+gc.setAutoMode(0);
+std.println("Automatic mode:", gc.getAutoMode());
+
+// Create more objects
+for (var i = 0; i < 50; i = i + 1) {
+    var z = i * 3;
+}
+
+std.println("Object count in manual mode:", gc.getObjectCount());
+
+// Manual garbage collection
+std.println("Manual garbage collection...");
+gc.collect();
+
+std.println("Object count after manual collection:", gc.getObjectCount());
+
+// Return to automatic mode
+gc.setAutoMode(1);
+std.println("Automatic mode restored:", gc.getAutoMode());
+
+std.println("=== Test completed ===");
+

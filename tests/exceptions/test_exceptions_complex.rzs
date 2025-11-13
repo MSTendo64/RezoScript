@@ -1,0 +1,120 @@
+use std;
+
+// Complex exception test with arrays and structures
+std.println("=== Complex Exceptions Test ===");
+
+// Test 1: Exception when working with arrays
+std.println("\nTest 1: Exception when working with arrays");
+var arr = [1, 2, 3];
+try {
+    var value = arr[10]; // Out of bounds
+    std.println("  Value:", value);
+} catch (e) {
+    std.println("  Caught exception when accessing array");
+}
+
+// Test 2: Exception in function with structures
+std.println("\nTest 2: Exception in function");
+struct Point {
+    x, y
+}
+
+fnc dividePoints(p1, p2) {
+    if (p2.x == 0) {
+        throw "Division by zero in x";
+    }
+    if (p2.y == 0) {
+        throw "Division by zero in y";
+    }
+    return Point { x = p1.x / p2.x, y = p1.y / p2.y };
+}
+
+var p1 = Point { x = 10, y = 20 };
+var p2 = Point { x = 0, y = 5 };
+
+try {
+    var result = dividePoints(p1, p2);
+    std.println("  Result:", result.x, result.y);
+} catch (e) {
+    std.println("  Caught exception:", e);
+}
+
+// Test 3: Nested try with finally
+std.println("\nTest 3: Nested try with finally");
+var cleanup1 = 0;
+var cleanup2 = 0;
+try {
+    std.println("  Outer try");
+    try {
+        std.println("    Inner try");
+        throw "Inner error";
+    } finally {
+        cleanup1 = 1;
+        std.println("    Inner finally");
+    }
+} catch (e) {
+    std.println("  Outer catch:", e);
+} finally {
+    cleanup2 = 1;
+    std.println("  Outer finally");
+}
+std.println("  cleanup1 =", cleanup1, ", cleanup2 =", cleanup2);
+
+// Test 4: Exception in loop with handling
+std.println("\nTest 4: Exception in loop");
+var results = [];
+for (var i = 0; i < 5; i = i + 1) {
+    try {
+        if (i == 2) {
+            throw "Error on step 2";
+        }
+        results.add(i);
+    } catch (e) {
+        std.println("  Error on step", i, "- skipped");
+    }
+}
+std.println("  Successful results:", results);
+
+// Test 5: Exception propagation through multiple levels
+std.println("\nTest 5: Exception propagation");
+fnc level3() {
+    throw "Error at level 3";
+}
+
+fnc level2() {
+    level3();
+}
+
+fnc level1() {
+    level2();
+}
+
+try {
+    level1();
+} catch (e) {
+    std.println("  Caught exception from level 3:", e);
+}
+
+// Test 6: Finally always executes
+std.println("\nTest 6: Finally always executes");
+var finallyCount = 0;
+try {
+    throw "Error";
+} catch (e) {
+    std.println("  Error handled");
+} finally {
+    finallyCount = finallyCount + 1;
+    std.println("  Finally executed, counter =", finallyCount);
+}
+
+try {
+    std.println("  Normal execution");
+} finally {
+    finallyCount = finallyCount + 1;
+    std.println("  Finally executed, counter =", finallyCount);
+}
+
+std.println("  Total finally executed", finallyCount, "times");
+
+std.println("\n=== Complex test completed ===");
+

@@ -1,0 +1,13 @@
+use std;
+
+// Test use with multiple directories
+std.println("=== Use with Multiple Directories Test ===");
+
+// Try to use module from the same directory
+// use "tests/moduleB.rzs"; // If it exists
+
+// Try to use module from interpreter directory
+// use "stdlib.rzs"; // If it exists
+
+std.println("Test completed");
+

@@ -1,0 +1,18 @@
+// Module A, using module B
+
+use std;
+use "moduleB";
+
+std.println("=== Modularity Test ===");
+
+// Use public functions from module B
+std.println("publicFunction(5) =", publicFunction(5));
+std.println("multiply(3, 4) =", multiply(3, 4));
+std.println("usePrivate(20) =", usePrivate(20));
+std.println("moduleName =", moduleName);
+
+// Try to use private function (should be unavailable)
+// privateFunction(10); // This will cause an error
+
+std.println("=== Test completed ===");
+

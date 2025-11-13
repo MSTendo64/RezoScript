@@ -1,0 +1,1 @@
+public fnc test() { return 42; }

@@ -1,0 +1,5 @@
+use std;
+
+var x = 0;
+std.println("x =", x);
+

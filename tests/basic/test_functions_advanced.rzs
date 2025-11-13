@@ -1,0 +1,62 @@
+use std;
+
+// Advanced function test
+std.println("=== Functions Test ===");
+
+// Function with multiple parameters
+fnc add(a, b, c) {
+    return a + b + c;
+}
+
+var sum = add(1, 2, 3);
+std.println("add(1, 2, 3) =", sum);
+
+// Function without parameters
+fnc getAnswer() {
+    return 42;
+}
+
+std.println("getAnswer() =", getAnswer());
+
+// Function without return
+fnc printHello() {
+    std.println("Hello from function!");
+}
+
+printHello();
+
+// Recursive function
+fnc factorial(n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+std.println("factorial(5) =", factorial(5));
+
+// Function with local variables
+fnc calculate(x, y) {
+    var local = x * y;
+    return local + 10;
+}
+
+std.println("calculate(5, 3) =", calculate(5, 3));
+
+// Closures
+fnc makeCounter() {
+    var count = 0;
+    fnc increment() {
+        count = count + 1;
+        return count;
+    }
+    return increment;
+}
+
+var counter = makeCounter();
+std.println("counter() =", counter());
+std.println("counter() =", counter());
+std.println("counter() =", counter());
+
+std.println("=== Test completed ===");
+

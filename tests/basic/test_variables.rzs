@@ -1,0 +1,39 @@
+use std;
+
+// Test variable operations
+std.println("=== Variables Test ===");
+
+// Declaration and initialization
+var x = 10;
+var y = 20;
+var z = x + y;
+
+std.println("x =", x);
+std.println("y =", y);
+std.println("z =", z);
+
+// Modify value
+x = 30;
+std.println("After x = 30, x =", x);
+
+// Assignment from expression
+y = x * 2;
+std.println("After y = x * 2, y =", y);
+
+// String variables
+var name = "RezoScript";
+var greeting = "Hello, " + name;
+std.println(greeting);
+
+// Boolean variables
+var isTrue = true;
+var isFalse = false;
+std.println("isTrue =", isTrue);
+std.println("isFalse =", isFalse);
+
+// Null
+var nullVar = null;
+std.println("nullVar =", nullVar);
+
+std.println("=== Test completed ===");
+

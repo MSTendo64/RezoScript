@@ -1,0 +1,54 @@
+use std;
+
+// Test basic classes
+std.println("=== Classes Test ===");
+
+class Counter {
+    count
+    
+    Counter(start) {
+        this.count = start;
+    }
+    
+    fnc increment() {
+        this.count = this.count + 1;
+    }
+    
+    fnc getValue() {
+        return this.count;
+    }
+}
+
+var counter = Counter(0);
+std.println("Initial value:", counter.getValue());
+
+counter.increment();
+counter.increment();
+std.println("After two increments:", counter.getValue());
+
+// Test with multiple fields
+class Person {
+    name, age
+    
+    Person(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    fnc greet() {
+        std.println("Hello, I'm", this.name, "I'm", this.age, "years old");
+    }
+    
+    fnc haveBirthday() {
+        this.age = this.age + 1;
+    }
+}
+
+var person = Person("Alice", 25);
+person.greet();
+person.haveBirthday();
+std.println("After birthday:");
+person.greet();
+
+std.println("=== Test completed ===");
+

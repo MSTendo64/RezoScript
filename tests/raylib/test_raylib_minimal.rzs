@@ -1,0 +1,12 @@
+use std;
+std.println("Start");
+uselib "tests/libs/libraylib.so.5.5.0";
+std.println("After uselib");
+use lib;
+std.println("After use lib");
+var path = "tests/libs/libraylib.so.5.5.0";
+std.println("Before getFunction");
+lib.getFunction(path, "InitWindow", "InitWindow");
+std.println("After getFunction");
+std.println("End");
+

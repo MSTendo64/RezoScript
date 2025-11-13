@@ -1,0 +1,35 @@
+use std;
+
+// Simple test of SEQUENTIAL threads (works!)
+fnc worker(id, count) {
+    std.println("Thread", id, "started");
+    var sum = 0;
+    for (var i = 0; i < count; i = i + 1) {
+        sum = sum + i;
+    }
+    std.println("Thread", id, "finished, sum =", sum);
+    return sum;
+}
+
+std.println("=== Sequential Threads Test ===");
+std.println("");
+
+std.println("1. Thread 1:");
+var t1 = thread.create(worker, 1, 10);
+var r1 = thread.join(t1);
+std.println("   Result:", r1);
+std.println("");
+
+std.println("2. Thread 2:");
+var t2 = thread.create(worker, 2, 20);
+var r2 = thread.join(t2);
+std.println("   Result:", r2);
+std.println("");
+
+std.println("3. Thread 3:");
+var t3 = thread.create(worker, 3, 30);
+var r3 = thread.join(t3);
+std.println("   Result:", r3);
+std.println("");
+
+std.println("=== All threads completed successfully! ===");

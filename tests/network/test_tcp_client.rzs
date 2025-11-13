@@ -1,0 +1,22 @@
+use std;
+
+// TCP client test
+
+std.println("=== TCP Client Test ===");
+
+// Connect to Google DNS (8.8.8.8:53)
+std.println("Attempting to connect to 8.8.8.8:53...");
+var socket = net.connect("8.8.8.8", 53);
+if (socket) {
+    std.println("[SUCCESS] Connection established");
+    std.println("Socket FD:", socket);
+    
+    // Close connection
+    net.close(socket);
+    std.println("[SUCCESS] Connection closed");
+} else {
+    std.println("[ERROR] Failed to connect");
+}
+
+std.println("=== Test completed ===");
+

@@ -1,0 +1,40 @@
+use std;
+
+// Test scopes
+std.println("=== Scope Test ===");
+
+var global = 100;
+std.println("Global variable:", global);
+
+{
+    var local = 200;
+    std.println("Local variable:", local);
+    std.println("Global from local scope:", global);
+    
+    {
+        var nested = 300;
+        std.println("Nested local:", nested);
+        std.println("Local from nested:", local);
+        std.println("Global from nested:", global);
+    }
+}
+
+// Variable outside scope
+std.println("Global after block:", global);
+
+// Functions with closures
+fnc outer() {
+    var outerVar = 10;
+    
+    fnc inner() {
+        return outerVar;
+    }
+    
+    return inner;
+}
+
+var innerFunc = outer();
+std.println("Value from closure:", innerFunc());
+
+std.println("=== Test completed ===");
+

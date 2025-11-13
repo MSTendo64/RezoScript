@@ -1,0 +1,35 @@
+use std;
+
+// Test nested exceptions
+std.println("=== Nested Exceptions Test ===");
+
+fnc level1() {
+    try {
+        level2();
+    } catch (e) {
+        std.println("Caught in level1:", e);
+        throw; // Re-throw exception
+    }
+}
+
+fnc level2() {
+    try {
+        level3();
+    } catch (e) {
+        std.println("Caught in level2:", e);
+        throw; // Re-throw exception
+    }
+}
+
+fnc level3() {
+    throw "Error in level3!";
+}
+
+try {
+    level1();
+} catch (e) {
+    std.println("Caught in main:", e);
+}
+
+std.println("=== Test completed ===");
+

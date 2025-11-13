@@ -1,0 +1,19 @@
+use std;
+
+// HTTP client test
+
+std.println("=== HTTP Client Test ===");
+
+// GET request
+std.println("\n--- GET request ---");
+std.println("Sending GET request to google.com...");
+var response = http.get("http://google.com");
+if (response) {
+    std.println("[SUCCESS] Response received");
+    std.println("Response:", response);
+} else {
+    std.println("[ERROR] Failed to get response");
+}
+
+std.println("\n=== Test completed ===");
+

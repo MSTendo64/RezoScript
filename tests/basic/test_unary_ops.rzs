@@ -1,0 +1,33 @@
+use std;
+
+// Test unary operations
+std.println("=== Unary Operations Test ===");
+
+var x = 10;
+var y = -5;
+
+std.println("x =", x);
+std.println("-x =", -x);
+std.println("y =", y);
+std.println("-y =", -y);
+
+// Logical negation
+var t = true;
+var f = false;
+
+std.println("t =", t);
+std.println("!t =", !t);
+std.println("f =", f);
+std.println("!f =", !f);
+
+// With numbers
+var z = 0;
+std.println("z =", z);
+std.println("!z =", !z);
+
+var w = 42;
+std.println("w =", w);
+std.println("!w =", !w);
+
+std.println("=== Test completed ===");
+

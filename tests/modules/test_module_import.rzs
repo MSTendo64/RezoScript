@@ -1,0 +1,19 @@
+use std;
+
+// Test module imports
+std.println("=== Module Import Test ===");
+
+// Import built-in module
+use std;
+
+// Import user module
+use "modules/moduleB.rzs";
+
+// Use functions from module
+if (multiply) {
+    var result = multiply(5, 6);
+    std.println("multiply(5, 6) =", result);
+}
+
+std.println("=== Test completed ===");
+
